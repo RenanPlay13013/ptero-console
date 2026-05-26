@@ -1,0 +1,7 @@
+{
+  "config": {
+    "panelUrl": "https://painel.blazebr.com",
+    "serverId": "972b7a34-f36c-4120-a5b7-0ff64e1eeaed"
+  },
+  "hello": "say hello!"
+}

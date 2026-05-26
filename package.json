@@ -1,0 +1,104 @@
+{
+  "name": "ptero-console",
+  "displayName": "Ptero Console",
+  "description": "Execute Pterodactyl server commands directly from VSCode.",
+  "version": "0.0.1",
+  "publisher": "RenanPlay13013",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/renanplay13013/ptero-console"
+  },
+  "homepage": "https://github.com/renanplay13013/ptero-console",
+  "bugs": {
+    "url": "https://github.com/renanplay13013/ptero-console/issues"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "pterodactyl",
+    "minecraft",
+    "server",
+    "console",
+    "hosting",
+    "panel"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ptero",
+          "title": "Ptero",
+          "icon": "resources/ptero.svg"
+        }
+      ]
+    },
+    "views": {
+      "ptero": [
+        {
+          "icon": "ptero.svg",
+          "id": "pteroCommands",
+          "name": "Commands"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ptero.runDefault",
+        "title": "Ptero: Run Default"
+      },
+      {
+        "command": "ptero.selectDefault",
+        "title": "Ptero: Select Default"
+      },
+      {
+        "command": "ptero.runSpecific",
+        "title": "Ptero: Run Specific"
+      },
+      {
+        "command": "ptero.setApiKey",
+        "title": "Ptero: Set API Key"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "when": "view == pteroCommands",
+          "command": "ptero.runSpecific",
+          "group": "inline"
+        },
+        {
+          "when": "view == pteroCommands",
+          "command": "ptero.selectDefault",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.19",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "typescript": "^5.9.3"
+  }
+}
